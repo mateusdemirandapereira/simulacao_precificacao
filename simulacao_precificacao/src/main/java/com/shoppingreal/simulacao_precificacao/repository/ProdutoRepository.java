@@ -1,11 +1,15 @@
 package com.shoppingreal.simulacao_precificacao.repository;
 
 import java.util.List;
+import java.util.Optional;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import com.shoppingreal.simulacao_precificacao.model.Produto;
+import com.shoppingreal.simulacao_precificacao.model.PrecificacaoModel;
 import java.math.BigDecimal;
 
 @Repository
@@ -97,5 +101,77 @@ public class ProdutoRepository {
 			return produto;
 		}, loja, codigo);
 	}
+	
+	
+	public List<PrecificacaoModel> buscarProdutoParaPrecificacao (int loja, int codigo) {
+		
+		
+		String sql = """
+					select 
+					prp.storeno as loja,
+					prp.prdno as codigoProduto,
+					prp.fob/10000 as precoFabrica,
+					prp.ipi/100 as ipi,
+					prp.package/100 as outrasNF,
+					prp.costdel3/100 as impostoRetido,
+					prp.dicm/100 as creditoIcms,
+					prp.auxLong4/100 as creditoPisCofins,
+					prp.freight/100 as freteDeduzido,
+					(prp.fob/10000) * 
+					  (1 + (prp.ipi + prp.package + prp.costdel3 + prp.dicm + prp.auxLong4 + prp.freight) / 10000) as custoContabil,
+					prp.jppf/100 as jurosPorPrazoFrete,
+					prp.jppm/100 as jurosPrazoMercadoria,
+					prp.Loss/100 as perdas,
+					prp.costdel1/100 as operacaoLogistica,
+					prp.costdel2/100 as descarreto,
+					(((prp.fob/10000) * (1 + ((prp.ipi/100) + (prp.costdel3/100) + (prp.dicm/100) + (prp.freight/100) +  (prp.auxLong4/100) + (prp.package/100)) / 100)) 
+                           * (1 + ((prp.loss/100) + (prp.costdel1/100) + (prp.costdel2/100)) /100)
+                           + ((((prp.fob/10000) / 100 * (prp.dicm/100)) + ((prp.fob/10000) * (1 + ((prp.ipi/100) + (prp.costdel3/100) + (prp.dicm/100) + (prp.freight/100) +  (prp.auxLong4/100) + (prp.package/100) ) / 100)))
+                           / 100 * (prp.jppm/100)) + ((prp.fob/10000) / 100 * (prp.freight/100)) / 100 * (prp.jppf/100)) as custoCorrigido,
+                    (prp.cost/10000) as precoCusto,
+                    date_format(prp.costlu, "%Y-%m-%d") as data	  
+					from prp where prp.prdno = ? and prp.storeno = ?				
+				""";
+		
+		return this.jdbcTemplate.query(sql, (rs, rowNum)-> {
+			
+				PrecificacaoModel model = new PrecificacaoModel();
+				
+				model.setLoja(Integer.parseInt(rs.getString("loja").trim()));
+				model.setCodigoProduto(Integer.parseInt(rs.getString("codigoProduto").trim()));
+				model.setPrecoFabrica(rs.getBigDecimal("precoFabrica"));
+				model.setIpi(rs.getBigDecimal("ipi"));
+				model.setOutrasNF(rs.getBigDecimal("outrasNF"));
+				model.setImpostoRetido(rs.getBigDecimal("impostoRetido"));
+				model.setCreditoIcms(rs.getBigDecimal("creditoIcms"));
+				model.setCreditoPisCofins(rs.getBigDecimal("creditoPisCofins"));
+				model.setFreteDeduzido(rs.getBigDecimal("freteDeduzido"));
+				model.setCustoContabil(rs.getBigDecimal("custoContabil"));
+				model.setJurosPrazoFrete(rs.getBigDecimal("jurosPorPrazoFrete"));
+				model.setJurosPrazoMercadoria(rs.getBigDecimal("jurosPrazoMercadoria"));
+				model.setPerdas(rs.getBigDecimal("perdas"));
+				model.setOperacaoLogistica(rs.getBigDecimal("operacaoLogistica"));
+				model.setDescarreto(rs.getBigDecimal("descarreto"));
+				model.setCustoCorrigido(rs.getBigDecimal("custoCorrigido"));
+				model.setPrecoCusto(rs.getBigDecimal("precoCusto"));
+				
+				DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+				
+				LocalDate data = LocalDate.parse(rs.getString("data"), formatoData);
+				model.setDataPrecificacao(data);
+				
+				
+				return model;
+			
+		}, codigo, loja);
+		
+		
+	}
 
 }
+
+
+
+
+
+

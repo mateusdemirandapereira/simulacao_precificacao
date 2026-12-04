@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.shoppingreal.simulacao_precificacao.service.ProdutoService;
 import com.shoppingreal.simulacao_precificacao.model.Produto;
+import com.shoppingreal.simulacao_precificacao.model.PrecificacaoModel;
 
 @RestController
 @RequestMapping("/api/produtos")
@@ -38,6 +39,18 @@ public class ProdutoController {
 		
 		return this.produtoService.buscarProduto(loja, codigo);
 	}
+	
+	
+	@GetMapping("/buscar-precificacao")
+	public List<PrecificacaoModel> buscarProdutoParaPrecificao(@RequestParam int loja, @RequestParam int codigo) {
+		
+		return this.produtoService.buscarProdutoParaPrecificacao(loja, codigo);
+		
+	}
+	
+	
+	
+	
 	
 	
 

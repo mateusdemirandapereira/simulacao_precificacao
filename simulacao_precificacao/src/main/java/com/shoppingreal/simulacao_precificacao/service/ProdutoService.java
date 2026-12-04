@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 
 import com.shoppingreal.simulacao_precificacao.model.Produto;
 import com.shoppingreal.simulacao_precificacao.repository.ProdutoRepository;
+import com.shoppingreal.simulacao_precificacao.model.PrecificacaoModel;
+
 
 
 @Service
@@ -30,5 +32,20 @@ public class ProdutoService {
 		
 		return this.produtoRepository.buscarProduto(loja, codigo);
 	}
+	
+	
+	public List<PrecificacaoModel> buscarProdutoParaPrecificacao(int loja, int codigo) {
+		
+		return this.produtoRepository.buscarProdutoParaPrecificacao(loja, codigo);
+	}
 
 }
+
+
+
+
+
+
+
+
+

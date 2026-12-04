@@ -9,6 +9,9 @@ services:
       DB_URL: ${DB_URL}
       DB_USERNAME: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD}
+      
+    volumes:
+      - ./simulacao_precificacao/data:/app/data
 
 
     restart: unless-stopped
