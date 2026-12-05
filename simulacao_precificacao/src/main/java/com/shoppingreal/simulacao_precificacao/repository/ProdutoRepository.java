@@ -2,14 +2,19 @@ package com.shoppingreal.simulacao_precificacao.repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Map;
+import java.util.HashMap;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+
+import java.sql.SQLException;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import com.shoppingreal.simulacao_precificacao.model.Produto;
 import com.shoppingreal.simulacao_precificacao.model.PrecificacaoModel;
+import com.shoppingreal.simulacao_precificacao.dao.PrecificacaoDao;
 import java.math.BigDecimal;
 
 @Repository
@@ -17,13 +22,31 @@ public class ProdutoRepository {
 	
 	
 	private final JdbcTemplate jdbcTemplate;
+	private final PrecificacaoDao precificacaoDao;
 	
-	public ProdutoRepository(JdbcTemplate jdbcTemplate) {
+	public ProdutoRepository(JdbcTemplate jdbcTemplate, PrecificacaoDao precificacaoDao) {
 		
 		this.jdbcTemplate = jdbcTemplate;
+		this.precificacaoDao = precificacaoDao;
 	}
 	
 	public List<Produto> buscarProdutos(int loja, int grupoInicial, int grupoFinal) {
+		
+		Map<Integer, BigDecimal> custosSalvos = new HashMap<>();
+		
+		try {
+			
+			List<PrecificacaoModel> precificacoes = precificacaoDao.buscarTodasPorLoja(loja);
+			
+			for (PrecificacaoModel precificacao : precificacoes) {
+				
+				custosSalvos.put(precificacao.getCodigoProduto(), precificacao.getPrecoCusto());
+			}
+			
+		} catch(SQLException e) {
+			
+			throw new RuntimeException("Erro ao consultar precificacoes no SQLite.", e);
+		}
 		
 		String sql = "select\n"
 				+ "	prd.no as codigo,\n"
@@ -44,10 +67,17 @@ public class ProdutoRepository {
 		
 		return this.jdbcTemplate.query(sql, (rs, rowNum) -> {
 			
+			int codigo = Integer.parseInt(rs.getString("codigo").trim());
+			BigDecimal custoOriginal = rs.getBigDecimal("custo");
+			
+			BigDecimal custoSalvo = custosSalvos.get(codigo);
+			
+			BigDecimal custoFinal = custoSalvo != null ? custoSalvo : custoOriginal;
+			
 			Produto produto  = new Produto(
-					Integer.parseInt(rs.getString("codigo").trim()),
+					codigo,
 					rs.getString("descricao"),
-					rs.getBigDecimal("custo"),
+					custoFinal,
 					rs.getInt("estoque"),
 					rs.getBigDecimal("precoOriginal"),
 					new BigDecimal("8.00"),
@@ -64,6 +94,22 @@ public class ProdutoRepository {
 	}
 	
 	public List<Produto> buscarProduto(int loja, int codigo) {
+		
+		Map<Integer, BigDecimal> custosSalvos = new HashMap<>();
+		
+		try {
+			
+			
+					precificacaoDao.buscarPorProduto(loja, codigo)
+					.ifPresent(precificacao -> custosSalvos.put(precificacao.getCodigoProduto(),precificacao.getPrecoCusto()));
+			
+			
+		} catch (SQLException e) {
+			
+			throw new RuntimeException("Erro ao consultar precificacoes no SQLite.", e);
+			
+		}
+		
 		
 		String sql = "select\n"
 				+ "	prd.no as codigo,\n"
@@ -84,10 +130,15 @@ public class ProdutoRepository {
 		
 		return this.jdbcTemplate.query(sql, (rs, rowNum) -> {
 			
+			int codigoProduto = Integer.parseInt(rs.getString("codigo").trim());
+			BigDecimal custoOriginal = rs.getBigDecimal("custo");
+			BigDecimal custoSalvo = custosSalvos.get(codigoProduto);
+			BigDecimal custoFinal = custoSalvo != null ? custoSalvo : custoOriginal;
+			
 			Produto produto = new Produto(
-					Integer.parseInt(rs.getString("codigo").trim()),
+					codigoProduto,
 					rs.getString("descricao"),
-					rs.getBigDecimal("custo"),
+					custoFinal,
 					rs.getInt("estoque"),
 					rs.getBigDecimal("precoOriginal"),
 					new BigDecimal("8.00"),

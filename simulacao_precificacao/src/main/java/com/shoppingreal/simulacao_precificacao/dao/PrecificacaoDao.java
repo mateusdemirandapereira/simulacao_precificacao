@@ -3,7 +3,11 @@ package com.shoppingreal.simulacao_precificacao.dao;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 import javax.sql.DataSource;
 
@@ -14,6 +18,7 @@ import com.shoppingreal.simulacao_precificacao.model.PrecificacaoModel;
 
 
 
+
 @Repository 
 public class PrecificacaoDao {
 
@@ -21,6 +26,68 @@ public class PrecificacaoDao {
 
     public PrecificacaoDao(@Qualifier("sqliteDataSource") DataSource dataSource) {
         this.dataSource = dataSource;
+    }
+    
+    
+    public List<PrecificacaoModel> buscarTodasPorLoja(int loja) throws SQLException {
+    	
+    	String sql = """
+    				select * from precificacao where precificacao.loja = ?""";
+    	
+    	List<PrecificacaoModel> precificacoes = new ArrayList<>();
+    	
+    	try (Connection conexao = dataSource.getConnection();
+    			PreparedStatement statement = conexao.prepareStatement(sql)) {
+    		
+    		statement.setInt(1, loja);
+    		
+    		try (ResultSet rs = statement.executeQuery()) {
+    			
+    			while (rs.next()) {
+    				
+    				precificacoes.add(mapearPrecificacao(rs));
+    			}
+    			
+    		}
+    	}
+    	
+    	return precificacoes;
+    }
+    
+    public Optional<PrecificacaoModel> buscarPorProduto(
+    		int loja, int codigoProduto) throws SQLException {
+    	
+    	String sql = """ 
+    			select * from precificacao where precificacao.loja = ? and precificacao.codigo_produto = ?""";
+    	
+    	try (Connection conexao = dataSource.getConnection();
+    			PreparedStatement statement = conexao.prepareStatement(sql)) {
+    		
+    		statement.setInt(1, loja);
+    		statement.setInt(2, codigoProduto);
+    		
+    		try (ResultSet rs = statement.executeQuery()) {
+    			
+    			if (rs.next()) {
+    				
+    				return Optional.of(mapearPrecificacao(rs));
+    			}
+    		}
+    	}
+    	
+    	return Optional.empty();
+    }
+    
+    
+    private PrecificacaoModel mapearPrecificacao(ResultSet rs) throws SQLException {
+    	
+        PrecificacaoModel model = new PrecificacaoModel();
+
+        model.setLoja(rs.getInt("loja"));
+        model.setCodigoProduto(rs.getInt("codigo_produto"));
+        model.setPrecoCusto(rs.getBigDecimal("preco_custo"));
+        
+        return model;
     }
 
 
