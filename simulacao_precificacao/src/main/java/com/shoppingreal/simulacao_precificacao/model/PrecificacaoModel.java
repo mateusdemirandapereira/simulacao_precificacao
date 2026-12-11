@@ -4,10 +4,10 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class PrecificacaoModel {
-	
+
 	private Integer loja;
 	private Integer codigoProduto;
-	
+
 	private BigDecimal precoFabrica;
 	private BigDecimal ipi;
 	private BigDecimal outrasNF;
@@ -15,8 +15,7 @@ public class PrecificacaoModel {
 	private BigDecimal creditoIcms;
 	private BigDecimal creditoPisCofins;
 	private BigDecimal freteDeduzido;
-	
-	
+
 	private BigDecimal custoContabil;
 	private BigDecimal jurosPrazoFrete;
 	private BigDecimal jurosPrazoMercadoria;
@@ -27,12 +26,166 @@ public class PrecificacaoModel {
 	private BigDecimal incentivo;
 	private BigDecimal custoCorrigido;
 	private BigDecimal precoCusto;
-	
+
 	private LocalDate dataPrecificacao;
-	
+
+	private BigDecimal icmsSaida;
+	private BigDecimal pis;
+	private BigDecimal cofins;
+	private BigDecimal iss;
+	private BigDecimal csll;
+	private BigDecimal irpj;
+	private BigDecimal comissoes;
+	private BigDecimal despesasFixas;
+	private BigDecimal outrasDespesas;
+	private BigDecimal precoMinimoVenda;
+	private BigDecimal margemBruta;
+	private BigDecimal precoRefSugerido;
+	private BigDecimal precoReferencia;
+	private BigDecimal novoPreco;
+	private BigDecimal percentualAtacado;
+	private BigDecimal precoAtacado;
+	private LocalDate dataEfetivacao;
+	private LocalDate dataAtualizacao;
+
 	public PrecificacaoModel() {
-		
-		
+
+	}
+
+	public BigDecimal getIcmsSaida() {
+		return icmsSaida;
+	}
+
+	public void setIcmsSaida(BigDecimal icmsSaida) {
+		this.icmsSaida = icmsSaida;
+	}
+
+	public BigDecimal getPis() {
+		return pis;
+	}
+
+	public void setPis(BigDecimal pis) {
+		this.pis = pis;
+	}
+
+	public BigDecimal getCofins() {
+		return cofins;
+	}
+
+	public void setCofins(BigDecimal cofins) {
+		this.cofins = cofins;
+	}
+
+	public BigDecimal getIss() {
+		return iss;
+	}
+
+	public void setIss(BigDecimal iss) {
+		this.iss = iss;
+	}
+
+	public BigDecimal getCsll() {
+		return csll;
+	}
+
+	public void setCsll(BigDecimal csll) {
+		this.csll = csll;
+	}
+
+	public BigDecimal getIrpj() {
+		return irpj;
+	}
+
+	public void setIrpj(BigDecimal irpj) {
+		this.irpj = irpj;
+	}
+
+	public BigDecimal getComissoes() {
+		return comissoes;
+	}
+
+	public void setComissoes(BigDecimal comissoes) {
+		this.comissoes = comissoes;
+	}
+
+	public BigDecimal getDespesasFixas() {
+		return despesasFixas;
+	}
+
+	public void setDespesasFixas(BigDecimal despesasFixas) {
+		this.despesasFixas = despesasFixas;
+	}
+
+	public BigDecimal getOutrasDespesas() {
+		return outrasDespesas;
+	}
+
+	public void setOutrasDespesas(BigDecimal outrasDespesas) {
+		this.outrasDespesas = outrasDespesas;
+	}
+
+	public BigDecimal getPrecoMinimoVenda() {
+		return precoMinimoVenda;
+	}
+
+	public void setPrecoMinimoVenda(BigDecimal precoMinimoVenda) {
+		this.precoMinimoVenda = precoMinimoVenda;
+	}
+
+	public BigDecimal getMargemBruta() {
+		return margemBruta;
+	}
+
+	public void setMargemBruta(BigDecimal margemBruta) {
+		this.margemBruta = margemBruta;
+	}
+
+	public BigDecimal getPrecoRefSugerido() {
+		return precoRefSugerido;
+	}
+
+	public void setPrecoRefSugerido(BigDecimal precoRefSugerido) {
+		this.precoRefSugerido = precoRefSugerido;
+	}
+
+	public BigDecimal getNovoPreco() {
+		return novoPreco;
+	}
+
+	public void setNovoPreco(BigDecimal novoPreco) {
+		this.novoPreco = novoPreco;
+	}
+
+	public BigDecimal getPercentualAtacado() {
+		return percentualAtacado;
+	}
+
+	public void setPercentualAtacado(BigDecimal percentualAtacado) {
+		this.percentualAtacado = percentualAtacado;
+	}
+
+	public BigDecimal getPrecoAtacado() {
+		return precoAtacado;
+	}
+
+	public void setPrecoAtacado(BigDecimal precoAtacado) {
+		this.precoAtacado = precoAtacado;
+	}
+
+	public LocalDate getDataEfetivacao() {
+		return dataEfetivacao;
+	}
+
+	public void setDataEfetivacao(LocalDate dataEfetivacao) {
+		this.dataEfetivacao = dataEfetivacao;
+	}
+
+	public LocalDate getDataAtualizacao() {
+		return dataAtualizacao;
+	}
+
+	public void setDataAtualizacao(LocalDate dataAtualizacao) {
+		this.dataAtualizacao = dataAtualizacao;
 	}
 
 	public Integer getLoja() {
@@ -186,7 +339,6 @@ public class PrecificacaoModel {
 	public void setPrecoCusto(BigDecimal precoCusto) {
 		this.precoCusto = precoCusto;
 	}
-	
 
 	public LocalDate getDataPrecificacao() {
 		return dataPrecificacao;
@@ -195,12 +347,13 @@ public class PrecificacaoModel {
 	public void setDataPrecificacao(LocalDate dataPrecificacao) {
 		this.dataPrecificacao = dataPrecificacao;
 	}
+	
+	public BigDecimal getPrecoReferencia() {
+		return precoReferencia;
+	}
+
+	public void setPrecoReferencia(BigDecimal precoReferencia) {
+		this.precoReferencia = precoReferencia;
+	}
 
 }
-
-
-
-
-
-
-
