@@ -1,0 +1,304 @@
+/* =========================
+   ESTRUTURA DA PÁGINA
+========================= */
+
+.pagina {
+  min-height: 100vh;
+  background-color: #f4f7fb;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo-wrapper {
+  flex: 1;
+  padding-bottom: 30px;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho {
+  background: #1565c0;
+  color: white;
+  padding: 24px 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  margin: 0 0 24px 0;
+  width: auto;
+  border-radius: 8px;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.cabecalho p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* =========================
+   CARD DE FILTROS
+========================= */
+
+.filtros-card {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin: 0 0 24px 0;
+}
+
+.secao-titulo {
+  margin-bottom: 20px;
+}
+
+.secao-titulo h2 {
+  margin: 0;
+  color: #1565c0;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.secao-titulo span {
+  display: block;
+  margin-top: 5px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+.form-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* =========================
+   BOTÕES E AÇÕES
+========================= */
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.acoes button {
+  height: 44px;
+  padding: 0 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.filtro-exportacao {
+  width: 180px;
+  margin-bottom: -1.25em;
+  flex-shrink: 0;
+}
+
+/* =========================
+   TABELA
+========================= */
+
+.tabela-container {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin: 0 0 24px 0;
+}
+
+.tabela-cabecalho {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabela-cabecalho h2 {
+  margin: 0;
+  color: #1565c0;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.tabela-cabecalho span {
+  display: block;
+  margin-top: 5px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* =========================
+   SCROLL DA TABELA
+========================= */
+
+.tabela-scroll {
+  width: 100%;
+  max-height: 75vh;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.tabela-produtos {
+  width: 100%;
+  min-width: 1400px;
+}
+
+/* =========================
+   CABEÇALHO DA TABELA
+========================= */
+
+.tabela-produtos th {
+  background-color: #1565c0 !important;
+  color: white !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tabela-produtos .mat-mdc-header-cell,
+.tabela-produtos .mat-header-cell {
+  background-color: #1565c0;
+  opacity: 1;
+}
+
+/* =========================
+   SETAS DE ORDENAÇÃO
+========================= */
+
+/* Altera somente a cor.
+   A visibilidade continua sob controle do Angular Material. */
+
+   :host ::ng-deep .tabela-produtos .mat-sort-header-arrow {
+     color: #ffffff !important;
+     filter: brightness(0) invert(1)
+             drop-shadow(0 0 1px #000000);
+   }
+
+   :host ::ng-deep .tabela-produtos .mat-sort-header-stem,
+   :host ::ng-deep .tabela-produtos .mat-sort-header-pointer-left,
+   :host ::ng-deep .tabela-produtos .mat-sort-header-pointer-right {
+     background-color: #ffffff !important;
+   }
+
+/* =========================
+   CÉLULAS DA TABELA
+========================= */
+
+.tabela-produtos td {
+  white-space: nowrap;
+  padding: 12px 16px;
+}
+
+/* =========================
+   LINHAS E REALCES CONDICIONAIS
+========================= */
+
+.tabela-produtos tr.mat-mdc-row:hover,
+.tabela-produtos tr.mat-row:hover {
+  background-color: #eaf2ff;
+}
+
+.tabela-produtos tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.tabela-produtos td.linha-prejuizo {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  font-weight: 600;
+}
+
+.tabela-produtos td.linha-lucro {
+  background-color: #dcfce7 !important;
+  color: #166534 !important;
+  font-weight: 600;
+}
+
+.valor-monetario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.simbolo-moeda {
+  font-weight: 500;
+}
+
+/* =========================
+   DESTAQUES
+========================= */
+
+.preco-desconto {
+  color: #1565c0;
+  font-weight: 600;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  background-color: #ffffff;
+  color: #6b7280;
+  border-top: 1px solid #e5e7eb;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 1200px) {
+  .form-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .cabecalho {
+    padding: 20px;
+  }
+
+  .filtros-card,
+  .tabela-container {
+    margin: 16px;
+  }
+
+  .form-container {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acoes button,
+  .filtro-exportacao {
+    width: 100%;
+  }
+}

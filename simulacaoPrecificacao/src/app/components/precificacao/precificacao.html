@@ -1,0 +1,302 @@
+  <div class="pagina-precificacao">
+
+    <!-- CABEÇALHO -->
+    <div class="cabecalho-pagina">
+      <div>
+        <h1>Precificação de Produtos</h1>
+        <p>Formação do custo e do preço de venda</p>
+      </div>
+    </div>
+
+    <!-- IDENTIFICAÇÃO DO PRODUTO -->
+    <mat-card class="card-identificacao">
+
+      <mat-card-header class="card-cabecalho">
+        <mat-card-title>IDENTIFICAÇÃO DO PRODUTO</mat-card-title>
+        <mat-card-subtitle>
+          Identificação da loja e do produto
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        <div class="campos-identificacao">
+
+          <!-- LOJA -->
+          <mat-form-field appearance="outline">
+            <mat-label>Número da loja</mat-label>
+            <input matInput type="number" required #campoLoja (keydown.enter)="campoProduto.focus()" [(ngModel)]="loja">
+          </mat-form-field>
+
+          <!-- CÓDIGO DO PRODUTO -->
+          <mat-form-field appearance="outline">
+            <mat-label>Código do produto</mat-label>
+            <input matInput type="number" required #campoProduto (keydown.enter)="buscarProdutoParaPrecificacao()" [(ngModel)]="codigoProduto">
+          </mat-form-field>
+
+        </div>
+
+      </mat-card-content>
+
+    </mat-card>
+
+    <!-- ÁREAS DE PRECIFICAÇÃO -->
+    <div class="container-precificacao">
+
+      <!-- =========================
+           ENTRADA
+      ========================== -->
+      <mat-card class="card-precificacao entrada">
+
+        <mat-card-header class="card-cabecalho">
+          <mat-card-title>ENTRADA</mat-card-title>
+          <mat-card-subtitle>
+            Formação do custo do produto
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+
+          <div class="campos-entrada">
+
+            <!-- PREÇO DE FÁBRICA -->
+            <mat-form-field appearance="outline">
+              <mat-label>Preço de fábrica R$</mat-label>
+              <input matInput type="number" step="0.01" #campoPrecoFabrica (keydown.enter)="campoIpi.focus()" [(ngModel)]="precoFabrica" (ngModelChange)="calcularCustoContabil()">
+            </mat-form-field>
+
+            <!-- IPI -->
+            <mat-form-field appearance="outline">
+              <mat-label>IPI %</mat-label>
+              <input matInput type="number" step="0.01" [(ngModel)]="ipi" #campoIpi (keydown.enter)="campoOutrasNF.focus()" (ngModelChange)="calcularCustoContabil()">
+            </mat-form-field>
+
+            <!-- OUTRAS NF -->
+            <mat-form-field appearance="outline">
+              <mat-label>Outras NF %</mat-label>
+              <input matInput type="number" step="0.01" [(ngModel)]="outrasNF" #campoOutrasNF (keydown.enter)="campoImpostoRetido.focus()" (ngModelChange)="calcularCustoContabil()">
+            </mat-form-field>
+
+            <!-- IMPOSTO RETIDO -->
+            <mat-form-field appearance="outline">
+              <mat-label>Imposto retido %</mat-label>
+              <input matInput type="number" step="0.01" [(ngModel)]="impostoRetido" #campoImpostoRetido (keydown.enter)="campoCreditoIcms.focus()"  (ngModelChange)="calcularCustoContabil()">
+            </mat-form-field>
+
+            <!-- CRÉDITO ICMS -->
+            <mat-form-field appearance="outline">
+              <mat-label>Crédito de ICMS %</mat-label>
+              <input matInput type="number" step="0.01" #campoCreditoIcms [(ngModel)]="creditoIcms" (keydown.enter)="campoCreditoPisCofins.focus()"  (ngModelChange)="calcularCustoContabil()">
+            </mat-form-field>
+
+            <!-- CRÉDITO PIS/COFINS -->
+            <mat-form-field appearance="outline">
+              <mat-label>Crédito de PIS/COFINS %</mat-label>
+              <input matInput type="number" step="0.01" [(ngModel)]="creditoPisCofins" #campoCreditoPisCofins (keydown.enter)="campoFreteDeduzido.focus()"  (ngModelChange)="calcularCustoContabil()">
+            </mat-form-field>
+
+            <!-- FRETE DEDUZIDO -->
+            <mat-form-field appearance="outline">
+              <mat-label>Frete deduzido %</mat-label>
+              <input matInput type="number" step="0.01" [(ngModel)]="freteDeduzido" #campoFreteDeduzido  (keydown.enter)="campoCustoContabil.focus()" (ngModelChange)="calcularCustoContabil()">
+            </mat-form-field>
+
+            <!-- CUSTO CONTÁBIL -->
+            <mat-form-field appearance="outline" class="campo-resultado">
+              <mat-label>Custo contábil R$</mat-label>
+              <input matInput type="number" step="0.01" #campoCustoContabil (keydown.enter)="jurosPorPrazoFrete.focus()"  [(ngModel)]="custoContabil">
+            </mat-form-field>
+
+            <!-- JUROS PRAZO FRETE -->
+            <mat-form-field appearance="outline">
+              <mat-label>Juros por prazo frete %</mat-label>
+              <input matInput type="number" step="0.01" #jurosPorPrazoFrete (keydown.enter)="campoJurosPrazoMercadoria.focus()"  [(ngModel)]="jurosPrazoFrete" (ngModelChange)="calcularCustoCorrigido()" >
+            </mat-form-field>
+
+            <!-- JUROS PRAZO MERCADORIA -->
+            <mat-form-field appearance="outline">
+              <mat-label>Juros prazo mercadoria %</mat-label>
+              <input matInput type="number" step="0.01" #campoJurosPrazoMercadoria (keydown.enter)="campoPerdas.focus()"  [(ngModel)]="jurosPrazoMercadoria" (ngModelChange)="calcularCustoCorrigido()">
+            </mat-form-field>
+
+            <!-- PERDAS -->
+            <mat-form-field appearance="outline">
+              <mat-label>Perdas %</mat-label>
+              <input matInput type="number" step="0.01" #campoPerdas (keydown.enter)="campoOperacaoLogistica.focus()"  [(ngModel)]="perdas" (ngModelChange)="calcularCustoCorrigido()">
+            </mat-form-field>
+
+            <!-- OPERAÇÃO LOGÍSTICA -->
+            <mat-form-field appearance="outline">
+              <mat-label>Operação logística %</mat-label>
+              <input matInput type="number" step="0.01" #campoOperacaoLogistica (keydown.enter)="campoDescarreto.focus()" [(ngModel)]="operacaoLogistica" (ngModelChange)="calcularCustoCorrigido()">
+            </mat-form-field>
+
+            <!-- DESCARREGO -->
+            <mat-form-field appearance="outline">
+              <mat-label>Descarreto %</mat-label>
+              <input matInput type="number" step="0.01" #campoDescarreto (keydown.enter)="campoFunef.focus()"  [(ngModel)]="descarreto" (ngModelChange)="calcularCustoCorrigido()">
+            </mat-form-field>
+
+            <!-- FUNEF -->
+            <mat-form-field appearance="outline">
+              <mat-label>FUNEF %</mat-label>
+              <input matInput type="number" step="0.01" #campoFunef (keydown.enter)="campoIncentivo.focus()"  [(ngModel)]="funef" (ngModelChange)="calcularCustoCorrigido()">
+            </mat-form-field>
+
+            <!-- INCENTIVO -->
+            <mat-form-field appearance="outline">
+              <mat-label>Incentivo %</mat-label>
+              <input matInput type="number" step="0.01" #campoIncentivo (keydown.enter)="campoCustoCorrigido.focus()" [(ngModel)]="incentivo" (ngModelChange)="calcularCustoCorrigido()">
+            </mat-form-field>
+
+            <!-- CUSTO CORRIGIDO -->
+            <mat-form-field appearance="outline" class="campo-resultado">
+              <mat-label>Custo corrigido R$</mat-label>
+              <input matInput type="number" step="0.01" #campoCustoCorrigido (keydown.enter)="campoPrecoCusto.focus()" [(ngModel)]="custoCorrigido">
+            </mat-form-field>
+
+            <!-- PREÇO DE CUSTO -->
+            <mat-form-field appearance="outline" class="campo-destaque">
+              <mat-label>Preço de custo R$</mat-label>
+              <input matInput type="number" step="0.01" #campoPrecoCusto (keydown.enter)="campoDataPrecificacao.focus()" [(ngModel)]="precoCusto">
+            </mat-form-field>
+
+            <!-- DATA DA PRECIFICAÇÃO -->
+            <mat-form-field appearance="outline" class="campo-data">
+              <mat-label>Data da precificação</mat-label>
+              <input matInput type="date" #campoDataPrecificacao (keydown.enter)="salva.focus()" [(ngModel)]="dataPrecificacao">
+            </mat-form-field>
+
+          </div>
+
+        </mat-card-content>
+
+      </mat-card>
+
+      <!-- =========================
+           SAÍDA
+      ========================== -->
+      <mat-card class="card-precificacao saida">
+
+        <mat-card-header class="card-cabecalho">
+          <mat-card-title>SAÍDA</mat-card-title>
+          <mat-card-subtitle>
+            Formação do preço de venda
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+
+          <div class="campos-saida">
+
+    <!-- TRIBUTOS -->
+    <mat-form-field appearance="outline">
+      <mat-label>ICMS %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="icmsSaida">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>PIS %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="pis">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>COFINS %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="cofins">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>ISS %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="iss">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>CSLL %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="csll">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>IRPJ %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="irpj">
+    </mat-form-field>
+
+    <!-- DESPESAS -->
+    <mat-form-field appearance="outline">
+      <mat-label>Comissões %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="comissoes">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Despesas fixas %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="despesasFixas">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Outras despesas %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="outrasDespesas">
+    </mat-form-field>
+
+    <!-- FORMAÇÃO DO PREÇO -->
+    <mat-form-field appearance="outline" class="campo-resultado">
+      <mat-label>Preço mínimo de venda R$</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="precoMinimoVenda">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Margem bruta %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="margemBruta">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Preço ref. sugerido R$</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="precoRefSugerido">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Preço de referência R$</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="precoReferencia">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo-destaque">
+      <mat-label>Novo preço R$</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="novoPreco">
+    </mat-form-field>
+
+    <!-- ATACADO -->
+    <mat-form-field appearance="outline">
+      <mat-label>Percentual atacado %</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="percentualAtacado">
+    </mat-form-field> 
+
+    <mat-form-field appearance="outline">
+      <mat-label>Preço no atacado R$</mat-label>
+      <input matInput type="number" step="0.01" [(ngModel)]="precoAtacado">
+    </mat-form-field>
+
+    <!-- DATAS -->
+    <mat-form-field appearance="outline" class="campo-data">
+      <mat-label>Data de efetivação</mat-label>
+      <input matInput type="date" [(ngModel)]="dataEfetivacao">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo-data">
+      <mat-label>Data de atualização</mat-label>
+      <input matInput type="date" [(ngModel)]="dataAtualizacao">
+    </mat-form-field>
+
+  </div>
+
+        </mat-card-content>
+
+      </mat-card>
+
+    </div>
+
+    <div class="acoes-formulario">
+      <button mat-raised-button class="botao-salvar" #salva  type="button" (click)="salvar()" >
+        <mat-icon>save</mat-icon>
+        Salvar
+      </button>
+    </div>
+
+  </div>

@@ -1,0 +1,241 @@
+/* ================================
+   ESTRUTURA DA PÁGINA
+================================ */
+
+.pagina-precificacao {
+  min-height: 100vh;
+  padding: 24px;
+  background: #F1F5F9;
+  box-sizing: border-box;
+}
+
+/* ================================
+   CABEÇALHO
+================================ */
+
+.cabecalho-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.cabecalho-pagina h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: #161D2E;
+}
+
+.cabecalho-pagina p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #64748B;
+}
+
+/* ================================
+   IDENTIFICAÇÃO DO PRODUTO
+================================ */
+
+.card-identificacao {
+  width: 100%;
+  margin-bottom: 20px;
+  background: #FFFFFF;
+  border: 1px solid #E1E7EF;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.campos-identificacao {
+  display: grid;
+  grid-template-columns: 180px 280px;
+  gap: 16px;
+  align-items: start;
+}
+
+.campos-identificacao mat-form-field {
+  width: 100%;
+}
+
+/* ================================
+   CONTAINER PRINCIPAL
+================================ */
+
+.container-precificacao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* ================================
+   CARDS
+================================ */
+
+.card-precificacao {
+  min-width: 0;
+  background: #FFFFFF;
+  border: 1px solid #E1E7EF;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+/* ================================
+   CABEÇALHO DOS CARDS
+================================ */
+
+.card-cabecalho {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid #E1E7EF;
+}
+
+.card-cabecalho mat-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2A63EA;
+  letter-spacing: 0.5px;
+}
+
+.card-cabecalho mat-card-subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #64748B;
+}
+
+/* ================================
+   CONTEÚDO
+================================ */
+
+.card-precificacao mat-card-content {
+  padding: 20px;
+  margin-bottom: 0;
+}
+
+.card-identificacao mat-card-content {
+  padding: 20px;
+  margin-bottom: 0;
+}
+
+/* ================================
+   CAMPOS DE ENTRADA
+================================ */
+
+.campos-entrada {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campos-entrada mat-form-field {
+  width: 100%;
+}
+
+/* ================================
+   CAMPOS DE RESULTADO
+================================ */
+
+.campo-resultado {
+  margin-top: 6px;
+}
+
+.campo-destaque {
+  margin-top: 8px;
+}
+
+/* ================================
+   DATA DA PRECIFICAÇÃO
+================================ */
+
+.campo-data {
+  margin-top: 8px;
+}
+
+/* ================================
+   ÁREA DE SAÍDA
+================================ */
+
+/* ================================
+   CAMPOS DE SAÍDA
+================================ */
+
+.campos-saida {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campos-saida mat-form-field {
+  width: 100%;
+}
+
+.pagina-precificacao input[type="number"]::-webkit-inner-spin-button,
+.pagina-precificacao input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.pagina-precificacao input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.acoes-formulario {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.botao-salvar {
+  min-width: 140px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: #2A63EA !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+.botao-salvar mat-icon {
+  color: #FFFFFF;
+  margin-right: 6px;
+}
+
+.botao-salvar:hover {
+  background-color: #1D4ED8 !important;
+}
+
+/* ================================
+   RESPONSIVIDADE
+================================ */
+
+@media (max-width: 1000px) {
+
+  .container-precificacao {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .pagina-precificacao {
+    padding: 14px;
+  }
+
+  .cabecalho-pagina h1 {
+    font-size: 21px;
+  }
+
+  .card-precificacao mat-card-content,
+  .card-identificacao mat-card-content {
+    padding: 14px;
+  }
+
+  .campos-identificacao {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+}
