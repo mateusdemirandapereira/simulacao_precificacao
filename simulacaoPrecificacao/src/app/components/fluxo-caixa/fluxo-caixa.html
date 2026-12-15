@@ -1,0 +1,394 @@
+<div class="pagina-fluxo-caixa">
+
+  <!-- CABEÇALHO -->
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Fluxo de Caixa</h1>
+      <p>Controle de entradas, retiradas e movimentações financeiras.</p>
+    </div>
+  </div>
+
+  <!-- RESUMO FINANCEIRO GERAL -->
+  <div class="secao-resumo">
+
+    <div class="titulo-secao">
+      <h2>Resumo Geral</h2>
+      <span>Consolidado de todas as lojas</span>
+    </div>
+
+    <div class="cards-resumo">
+
+      <mat-card class="card-resumo">
+        <mat-card-content>
+          <span class="titulo-card">Total de Entradas</span>
+          <h2>{{ totalEntradasGeral | currency:'BRL' }}</h2>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="card-resumo">
+        <mat-card-content>
+          <span class="titulo-card">Total de Retiradas</span>
+          <h2>{{ totalRetiradasGeral | currency:'BRL' }}</h2>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="card-resumo card-total">
+        <mat-card-content>
+          <span class="titulo-card">Saldo Geral</span>
+          <h2>{{ saldoGeral | currency:'BRL' }}</h2>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+  </div>
+
+  <!-- RESUMO POR LOJA -->
+  <div class="secao-resumo">
+
+    <div class="titulo-secao">
+      <h2>Resumo por Loja</h2>
+      <span>Movimentações financeiras individuais</span>
+    </div>
+
+    <div class="cards-resumo">
+
+      <!-- SHOPPING REAL -->
+      <mat-card class="card-resumo card-loja">
+
+        <mat-card-content>
+
+          <span class="titulo-card">Shopping Real</span>
+
+          <div class="item-resumo">
+            <span>Entradas</span>
+            <strong>{{ totalEntradasShoppingReal | currency:'BRL' }}</strong>
+          </div>
+
+          <div class="item-resumo">
+            <span>Retiradas</span>
+            <strong>{{ totalRetiradasShoppingReal | currency:'BRL' }}</strong>
+          </div>
+
+          <div class="item-resumo item-saldo">
+            <span>Saldo</span>
+            <strong>{{ saldoShoppingReal | currency:'BRL' }}</strong>
+          </div>
+
+        </mat-card-content>
+
+      </mat-card>
+
+      <!-- REAL MAXX -->
+      <mat-card class="card-resumo card-loja">
+
+        <mat-card-content>
+
+          <span class="titulo-card">Real Maxx</span>
+
+          <div class="item-resumo">
+            <span>Entradas</span>
+            <strong>{{ totalEntradasRealMaxx | currency:'BRL' }}</strong>
+          </div>
+
+          <div class="item-resumo">
+            <span>Retiradas</span>
+            <strong>{{ totalRetiradasRealMaxx | currency:'BRL' }}</strong>
+          </div>
+
+          <div class="item-resumo item-saldo">
+            <span>Saldo</span>
+            <strong>{{ saldoRealMaxx | currency:'BRL' }}</strong>
+          </div>
+
+        </mat-card-content>
+
+      </mat-card>
+
+    </div>
+
+  </div>
+
+  <!-- FORMULÁRIO -->
+  <mat-card class="card-formulario">
+
+    <mat-card-header>
+      <mat-card-title>Novo lançamento</mat-card-title>
+      <mat-card-subtitle>
+        Informe os dados da movimentação financeira.
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <form class="formulario-lancamento" (ngSubmit)="salvar()">
+
+        <!-- DATA -->
+        <mat-form-field appearance="outline">
+
+          <mat-label>Data</mat-label>
+
+          <input
+            matInput
+            type="date"
+            [(ngModel)]="lancamento.data"
+            name="data"
+            required>
+
+        </mat-form-field>
+
+        <!-- LOJA -->
+        <mat-form-field appearance="outline">
+
+          <mat-label>Loja</mat-label>
+
+          <mat-select
+          [(ngModel)]="lancamento.loja"
+          name="loja"
+          required>
+
+          <mat-option value="SHOPPING_REAL">
+            Shopping Real
+          </mat-option>
+
+          <mat-option value="REAL_MAXX">
+            Real Maxx
+          </mat-option>
+
+        </mat-select>
+
+      </mat-form-field>
+
+        <!-- MOVIMENTAÇÃO -->
+        <mat-form-field appearance="outline">
+
+          <mat-label>Movimentação</mat-label>
+
+          <mat-select
+            [(ngModel)]="lancamento.movimentacao"
+            name="movimentacao"
+            required>
+
+            <mat-option value="ENTRADA">
+              Entrada
+            </mat-option>
+
+            <mat-option value="RETIRADA">
+              Retirada
+            </mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <!-- TIPO DE RECEBIMENTO -->
+        <mat-form-field appearance="outline">
+
+          <mat-label>Tipo de recebimento</mat-label>
+
+          <mat-select
+            [(ngModel)]="lancamento.tipo"
+            name="tipo"
+            required>
+
+            <mat-option value="DINHEIRO">Dinheiro</mat-option>
+            <mat-option value="SLIPS">Slips</mat-option>
+            <mat-option value="NOTINHAS">Notinhas</mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <!-- VALOR -->
+        <mat-form-field appearance="outline">
+
+          <mat-label>Valor</mat-label>
+
+          <span matTextPrefix>R$&nbsp;</span>
+
+          <input
+            matInput
+            type="number"
+            step="0.01"
+            min="0.01"
+            [(ngModel)]="lancamento.valor"
+            name="valor"
+            placeholder="0,00"
+            required>
+
+        </mat-form-field>
+
+        <!-- BOTÃO -->
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit">
+
+          <mat-icon>add</mat-icon>
+          Registrar lançamento
+
+        </button>
+
+      </form>
+
+    </mat-card-content>
+
+  </mat-card>
+
+  
+
+   <!-- HISTÓRICO DE LANÇAMENTOS -->
+  <mat-card class="card-listagem">
+
+    <mat-card-header>
+
+      <mat-card-title>Histórico de lançamentos</mat-card-title>
+
+      <mat-card-subtitle>
+        Todas as entradas e retiradas registradas.
+      </mat-card-subtitle>
+
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <div class="tabela-container">
+
+        <table mat-table [dataSource]="lancamentos" matSort>
+
+          <!-- DATA -->
+          <ng-container matColumnDef="data">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Data
+            </th>
+
+            <td mat-cell *matCellDef="let item">
+              {{ item.data | date:'dd/MM/yyyy':'UTC' }}
+            </td>
+
+          </ng-container>
+
+          <!-- LOJA -->
+          <ng-container matColumnDef="loja">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Loja
+            </th>
+
+            <td mat-cell *matCellDef="let item">
+              {{ item.loja === 'SHOPPING_REAL' ? 'Shopping Real' : 'Real Maxx' }}
+            </td>
+
+          </ng-container>
+
+          <!-- MOVIMENTAÇÃO -->
+          <ng-container matColumnDef="movimentacao">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Movimentação
+            </th>
+
+            <td mat-cell *matCellDef="let item">
+
+              <span [class.movimentacao-entrada]="item.movimentacao === 'ENTRADA'"
+                    [class.movimentacao-retirada]="item.movimentacao === 'RETIRADA'">
+
+                {{ item.movimentacao === 'ENTRADA' ? 'Entrada' : 'Retirada' }}
+
+              </span>
+
+            </td>
+
+          </ng-container>
+
+          <!-- TIPO -->
+          <ng-container matColumnDef="tipo">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Tipo de recebimento
+            </th>
+
+            <td mat-cell *matCellDef="let item">
+              {{ item.tipo === 'DINHEIRO' ? 'Dinheiro' : (item.tipo === 'SLIPS' ? 'Slips' : 'Notinhas') }}
+            </td>
+
+          </ng-container>
+
+          <!-- VALOR -->
+          <ng-container matColumnDef="valor">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Valor
+            </th>
+
+            <td mat-cell *matCellDef="let item">
+
+              <span [class.valor-negativo]="item.valor < 0"
+                    [class.valor-positivo]="item.valor > 0">
+
+                {{ item.valor | currency:'BRL' }}
+
+              </span>
+
+            </td>
+
+          </ng-container>
+
+          <!-- AÇÕES -->
+          <ng-container matColumnDef="acoes">
+
+            <th mat-header-cell *matHeaderCellDef>
+              Ações
+            </th>
+
+            <td mat-cell *matCellDef="let item">
+
+              <button
+                mat-icon-button
+                color="primary"
+                matTooltip="Editar lançamento"
+                (click)="editar(item)">
+
+                <mat-icon>edit</mat-icon>
+
+              </button>
+
+              <button
+                mat-icon-button
+                color="warn"
+                matTooltip="Excluir lançamento"
+                (click)="excluir(item.id)">
+
+                <mat-icon>delete</mat-icon>
+
+              </button>
+
+            </td>
+
+          </ng-container>
+
+          <!-- LINHAS -->
+          <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+
+          <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+
+          <!-- TABELA VAZIA -->
+          <tr class="mat-row" *matNoDataRow>
+
+            <td class="mat-cell" colspan="6">
+              Nenhum lançamento registrado.
+            </td>
+
+          </tr>
+
+        </table>
+
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+
+</div>

@@ -46,9 +46,25 @@ public class SQLiteInitializer {
 							data_precificacao date,
 							primary key(loja, codigo_produto)) """;
 			
+			
+			
+			String sqlFluxoCaixa = """
+				    create table if not exists fluxo_caixa (
+				        id integer primary key autoincrement,
+				        data date not null,
+				        loja text not null,
+				        movimentacao text not null,
+				        tipo text not null,
+				        valor real not null
+				    ) """;
+			
 			try (Connection	 conexao = dataSource.getConnection()) {
 				
 				Statement statement = conexao.createStatement();
+				
+				
+				statement.execute(sqlFluxoCaixa);
+				System.out.println("Tabela fluxo_caixa inicializada com sucesso!");
 				
 				statement.execute(sql);
 				

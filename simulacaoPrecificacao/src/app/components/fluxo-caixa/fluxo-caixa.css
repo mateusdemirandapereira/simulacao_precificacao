@@ -1,0 +1,496 @@
+/* =========================================
+   ESTRUTURA DA PÁGINA
+========================================= */
+
+.pagina-fluxo-caixa {
+  min-height: 100vh;
+  padding: 24px;
+  background: #F1F5F9;
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cabecalho-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.cabecalho-pagina h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.cabecalho-pagina p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #64748B;
+}
+
+
+/* =========================================
+   SEÇÕES DE RESUMO
+========================================= */
+
+.secao-resumo {
+  margin-bottom: 28px;
+}
+
+.titulo-secao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.titulo-secao h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.titulo-secao span {
+  font-size: 13px;
+  color: #64748B;
+}
+
+
+/* =========================================
+   CARDS DE RESUMO
+========================================= */
+
+.cards-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.card-resumo {
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E1E7EF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-resumo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+}
+
+.card-resumo mat-card-content {
+  padding: 20px;
+}
+
+.titulo-card {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.card-resumo h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+
+/* =========================================
+   CARD DE SALDO GERAL
+========================================= */
+
+.card-total {
+  background: #2A63EA;
+  border-color: #2A63EA;
+}
+
+.card-total .titulo-card,
+.card-total h2 {
+  color: #FFFFFF;
+}
+
+
+/* =========================================
+   CARDS INDIVIDUAIS DAS LOJAS
+========================================= */
+
+.card-loja {
+  border-top: 4px solid #2A63EA;
+}
+
+.card-loja .titulo-card {
+  color: #1E293B;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.item-resumo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #E1E7EF;
+}
+
+.item-resumo span {
+  font-size: 13px;
+  color: #64748B;
+}
+
+.item-resumo strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.item-saldo {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-bottom: none;
+}
+
+.item-saldo span,
+.item-saldo strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+
+/* =========================================
+   FORMULÁRIO E LISTAGEM
+========================================= */
+
+.card-formulario,
+.card-listagem {
+  background: #FFFFFF;
+  border: 1px solid #E1E7EF;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  margin-bottom: 24px;
+}
+
+.card-formulario mat-card-header,
+.card-listagem mat-card-header {
+  padding: 20px 20px 10px;
+}
+
+.card-formulario mat-card-title,
+.card-listagem mat-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.card-formulario mat-card-subtitle,
+.card-listagem mat-card-subtitle {
+  margin-top: 5px;
+  color: #64748B;
+  font-size: 13px;
+}
+
+.card-formulario mat-card-content,
+.card-listagem mat-card-content {
+  padding: 20px;
+}
+
+
+/* =========================================
+   FORMULÁRIO DE LANÇAMENTO
+========================================= */
+
+.formulario-lancamento {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(130px, 1fr));
+  gap: 14px;
+  align-items: center;
+}
+
+.formulario-lancamento mat-form-field {
+  width: 100%;
+  min-width: 0;
+}
+
+.formulario-lancamento button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-width: 220px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #2A63EA;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.formulario-lancamento button mat-icon {
+  margin-right: 5px;
+}
+
+
+/* =========================================
+   TABELAS
+========================================= */
+
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  background: #FFFFFF;
+}
+
+
+/* =========================================
+   TABELA DE SOMATÓRIO DIÁRIO
+========================================= */
+
+.tabela-diaria {
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.tabela-diaria thead {
+  background: #F8FAFC;
+}
+
+.tabela-diaria th {
+  padding: 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  border-bottom: 1px solid #E1E7EF;
+  white-space: nowrap;
+}
+
+.tabela-diaria td {
+  padding: 15px 16px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #E1E7EF;
+  white-space: nowrap;
+}
+
+.tabela-diaria tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.tabela-diaria tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela-diaria td strong {
+  color: #1E293B;
+  font-weight: 700;
+}
+
+.sem-registros {
+  padding: 30px !important;
+  text-align: center !important;
+  color: #94A3B8 !important;
+}
+
+
+/* =========================================
+   CABEÇALHO DA TABELA DE LANÇAMENTOS
+========================================= */
+
+th.mat-mdc-header-cell {
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 16px;
+  border-bottom: 1px solid #E1E7EF;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   CÉLULAS DA TABELA
+========================================= */
+
+td.mat-mdc-cell {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #E1E7EF;
+}
+
+
+/* =========================================
+   EFEITO AO PASSAR O MOUSE
+========================================= */
+
+tr.mat-mdc-row:hover {
+  background: #F8FAFC;
+}
+
+
+/* =========================================
+   VALORES FINANCEIROS
+========================================= */
+
+td.mat-column-valor {
+  font-weight: 600;
+}
+
+.valor-positivo {
+  color: #15803D;
+  font-weight: 700;
+}
+
+.valor-negativo {
+  color: #DC2626;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   IDENTIFICAÇÃO DA MOVIMENTAÇÃO
+========================================= */
+
+.movimentacao-entrada {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #DCFCE7;
+  color: #15803D;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.movimentacao-retirada {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #FEE2E2;
+  color: #B91C1C;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   COLUNA DE AÇÕES
+========================================= */
+
+td.mat-column-acoes {
+  white-space: nowrap;
+  width: 110px;
+}
+
+td.mat-column-acoes button {
+  margin-right: 4px;
+}
+
+
+/* =========================================
+   MENSAGEM SEM REGISTROS
+========================================= */
+
+.mat-mdc-no-data-row td {
+  padding: 30px;
+  text-align: center;
+  color: #94A3B8;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .formulario-lancamento {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .formulario-lancamento button {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+
+}
+
+
+@media (max-width: 900px) {
+
+  .cards-resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formulario-lancamento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .pagina-fluxo-caixa {
+    padding: 14px;
+  }
+
+  .cabecalho-pagina h1 {
+    font-size: 22px;
+  }
+
+  .titulo-secao {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .cards-resumo {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card-resumo h2 {
+    font-size: 22px;
+  }
+
+  .formulario-lancamento {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .formulario-lancamento button {
+    grid-column: auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .card-formulario mat-card-content,
+  .card-listagem mat-card-content {
+    padding: 14px;
+  }
+
+  .card-formulario mat-card-header,
+  .card-listagem mat-card-header {
+    padding: 16px 14px 8px;
+  }
+
+}
