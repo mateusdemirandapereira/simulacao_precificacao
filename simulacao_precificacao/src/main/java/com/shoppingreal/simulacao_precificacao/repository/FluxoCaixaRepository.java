@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import com.shoppingreal.simulacao_precificacao.enums.Caixa;
 import com.shoppingreal.simulacao_precificacao.enums.Loja;
 import com.shoppingreal.simulacao_precificacao.enums.Movimentacao;
 import com.shoppingreal.simulacao_precificacao.enums.TipoRecebimento;
@@ -24,17 +25,27 @@ public class FluxoCaixaRepository {
 	}
 
 	public FluxoCaixa save(FluxoCaixa fluxoCaixa) {
-		String sql = "INSERT INTO fluxo_caixa (data, loja, movimentacao, tipo, valor) VALUES (?, ?, ?, ?, ?)";
+		String sql = """
+				
+				INSERT INTO fluxo_caixa (data, loja, caixa,  movimentacao, tipo, valor, observacao)
+				 VALUES (?, ?, ?, ?, ?, ?, ?)				
+				""";
 
-		jdbcTemplate.update(sql, fluxoCaixa.getData().toString(), fluxoCaixa.getLoja().name(),
-				fluxoCaixa.getMovimentacao().name(), fluxoCaixa.getTipo().name(), fluxoCaixa.getValor());
+		jdbcTemplate.update(sql,
+				fluxoCaixa.getData().toString(),
+				fluxoCaixa.getLoja().name(),
+				fluxoCaixa.getCaixa().name(),
+				fluxoCaixa.getMovimentacao().name(),
+				fluxoCaixa.getTipo().name(),
+				fluxoCaixa.getValor(),
+				fluxoCaixa.getObservacao());
 
 		return fluxoCaixa;
 	}
 
 	public List<FluxoCaixa> findAll() {
 		String sql = """
-				SELECT id, data, loja, movimentacao, tipo, valor
+				SELECT id, data, loja, caixa, movimentacao, tipo, valor, observacao
 				FROM fluxo_caixa
 				ORDER BY data DESC, loja, id DESC
 				""";
@@ -43,9 +54,17 @@ public class FluxoCaixaRepository {
 			fc.setId(rs.getLong("id"));
 			fc.setData(rs.getDate("data").toLocalDate());
 			fc.setLoja(Loja.valueOf(rs.getString("loja")));
+			String caixaStr = rs.getString("caixa");
+			
+			if (caixaStr != null && !caixaStr.isBlank()) {
+				
+				fc.setCaixa(Caixa.valueOf(caixaStr));
+			}
+			
 			fc.setMovimentacao(Movimentacao.valueOf(rs.getString("movimentacao")));
 			fc.setTipo(TipoRecebimento.valueOf(rs.getString("tipo")));
 			fc.setValor(rs.getBigDecimal("valor"));
+			fc.setObservacao(rs.getString("observacao"));
 			return fc;
 		});
 	}
@@ -85,12 +104,18 @@ public class FluxoCaixaRepository {
 	public FluxoCaixa update(FluxoCaixa fluxoCaixa) {
 		String sql = """
 				UPDATE fluxo_caixa
-				SET data = ?, loja = ?, movimentacao = ?, tipo = ?, valor = ?
+				SET data = ?, loja = ?, caixa = ?, movimentacao = ?, tipo = ?, valor = ?, observacao = ?
 				WHERE id = ?
 				""";
 
-		jdbcTemplate.update(sql, fluxoCaixa.getData().toString(), fluxoCaixa.getLoja().name(),
-				fluxoCaixa.getMovimentacao().name(), fluxoCaixa.getTipo().name(), fluxoCaixa.getValor(),
+		jdbcTemplate.update(sql, 
+				fluxoCaixa.getData().toString(),
+				fluxoCaixa.getLoja().name(),
+				fluxoCaixa.getCaixa().name(),
+				fluxoCaixa.getMovimentacao().name(),
+				fluxoCaixa.getTipo().name(),
+				fluxoCaixa.getValor(),
+				fluxoCaixa.getObservacao(),
 				fluxoCaixa.getId());
 
 		return fluxoCaixa;

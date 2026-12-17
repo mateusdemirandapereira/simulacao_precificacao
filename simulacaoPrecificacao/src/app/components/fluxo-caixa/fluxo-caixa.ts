@@ -14,7 +14,8 @@ import {
   MovimentacaoFluxoCaixa,
   TipoRecebimento,
   ResumoGeral,
-  ResumoLoja 
+  ResumoLoja,
+  CaixaFluxoCaixa, 
 } from '../../services/fluxo-caixa/fluxo-caixa';
 
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
@@ -73,9 +74,11 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
   colunas: string[] = [
     'data',
     'loja',
+    "caixa",
     'movimentacao',
     'tipo',
     'valor',
+    "observacao",
     'acoes'
   ];
 
@@ -110,15 +113,19 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
   lancamento: {
     data: string;
     loja: LojaFluxoCaixa | '';
+    caixa: CaixaFluxoCaixa | "";
     movimentacao: MovimentacaoFluxoCaixa | '';
     tipo: TipoRecebimento | '';
     valor: number | null;
+    observacao: string;
   } = {
     data: '',
     loja: '',
+    caixa: "",
     movimentacao: '',
     tipo: '',
-    valor: null
+    valor: null,
+    observacao: ""
   };
 
   private idEdicao: number | null = null;
@@ -254,6 +261,11 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
       return;
     }
 
+    if (!this.lancamento.caixa) {
+      alert("Selecione o caixa.");
+      return;
+    }
+
     if (!this.lancamento.movimentacao) {
       alert('Selecione a movimentação.');
       return;
@@ -273,6 +285,10 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
       return;
     }
 
+
+
+
+
     const valor = this.lancamento.movimentacao === 'RETIRADA'
       ? -Math.abs(this.lancamento.valor)
       : Math.abs(this.lancamento.valor);
@@ -280,9 +296,11 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
     const dados: LancamentoFluxoCaixaRequest = {
       data: this.lancamento.data,
       loja: this.lancamento.loja,
+      caixa: this.lancamento.caixa,
       movimentacao: this.lancamento.movimentacao,
       tipo: this.lancamento.tipo,
-      valor
+      valor,
+      observacao: this.lancamento.observacao?.trim() || undefined
     };
 
     // ==========================================
@@ -358,9 +376,11 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
     this.lancamento = {
       data: item.data,
       loja: item.loja,
+      caixa: item.caixa || "",
       movimentacao: item.movimentacao,
       tipo: item.tipo,
-      valor: Math.abs(item.valor)
+      valor: Math.abs(item.valor),
+      observacao: item.observacao || ""
     };
 
     window.scrollTo({
@@ -420,9 +440,11 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
     this.lancamento = {
       data: '',
       loja: '',
+      caixa: "",
       movimentacao: '',
       tipo: '',
-      valor: null
+      valor: null,
+      observacao: ""
     };
 
   }

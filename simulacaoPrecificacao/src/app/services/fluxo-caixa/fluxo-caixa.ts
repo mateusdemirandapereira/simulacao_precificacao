@@ -8,21 +8,27 @@ export type LojaFluxoCaixa = | "SHOPPING_REAL" | "REAL_MAXX";
 
 export type MovimentacaoFluxoCaixa = | "ENTRADA" | "RETIRADA";
 
+export type CaixaFluxoCaixa = | "CAIXA_01" | "CAIXA_02" | "CAIXA_REAL_MAXX" | "CAIXA_CRED";
+
 export interface LancamentoFluxoCaixaRequest {
   data: string;
   loja: LojaFluxoCaixa;
+  caixa: CaixaFluxoCaixa;
   movimentacao: MovimentacaoFluxoCaixa;
   tipo: TipoRecebimento;
   valor: number;
+  observacao?: string;
 }
 
 export interface LancamentoFluxoCaixa {
   id: number;
   data: string;
   loja: LojaFluxoCaixa;
+  caixa: CaixaFluxoCaixa;
   movimentacao: MovimentacaoFluxoCaixa;
   tipo: TipoRecebimento
   valor: number;
+  observacao?: string;
 }
 
 

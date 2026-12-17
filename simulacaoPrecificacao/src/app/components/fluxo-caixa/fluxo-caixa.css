@@ -403,6 +403,13 @@ td.mat-column-acoes button {
   margin-right: 4px;
 }
 
+.campo-observacao {
+  grid-column: 1 / -1; /* Se o formulário usar CSS Grid, ocupa todas as colunas */
+  flex: 1 1 100%;      /* Se o formulário usar Flexbox, ocupa 100% da linha */
+  width: 100%;
+}
+
+
 
 /* =========================================
    MENSAGEM SEM REGISTROS

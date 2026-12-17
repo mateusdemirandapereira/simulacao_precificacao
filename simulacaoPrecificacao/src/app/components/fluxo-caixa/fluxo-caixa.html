@@ -231,6 +231,35 @@
 
       </mat-form-field>
 
+       <mat-form-field appearance="outline">
+
+          <mat-label>Caixa</mat-label>
+
+          <mat-select
+            [(ngModel)]="lancamento.caixa"
+            name="caixa"
+            required>
+
+            <mat-option value="CAIXA_01">
+              Caixa 01
+            </mat-option>
+
+            <mat-option value="CAIXA_02">
+              Caixa 02
+            </mat-option>
+
+            <mat-option value="CAIXA_REAL_MAXX">
+              Caixa Real Maxx
+            </mat-option>
+
+            <mat-option value="CAIXA_CRED">
+              Caixa Cred
+            </mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
         <!-- MOVIMENTAÇÃO -->
         <mat-form-field appearance="outline">
 
@@ -289,6 +318,26 @@
             required>
 
         </mat-form-field>
+
+                <!-- OBSERVAÇÃO -->
+        <mat-form-field appearance="outline" class="campo-observacao">
+
+          <mat-label>Observação</mat-label>
+
+          <textarea
+            matInput
+            cdkTextareaAutosize
+            cdkAutosizeMinRows="2"
+            cdkAutosizeMaxRows="5"
+            maxlength="255"
+            [(ngModel)]="lancamento.observacao"
+            name="observacao"
+            placeholder="Digite uma observação (opcional)..."></textarea>
+
+          <mat-hint align="end">{{ lancamento.observacao.length || 0 }} / 255</mat-hint>
+
+        </mat-form-field>
+
 
         <!-- BOTÃO -->
         <button
@@ -352,6 +401,25 @@
 
           </ng-container>
 
+          <ng-container matColumnDef="caixa">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Caixa
+            </th>
+
+            <td mat-cell *matCellDef="let item">
+              {{
+                item.caixa === 'CAIXA_01' ? 'Caixa 01' :
+                item.caixa === 'CAIXA_02' ? 'Caixa 02' :
+                item.caixa === 'CAIXA_REAL_MAXX' ? 'Caixa Real Maxx' :
+                item.caixa === 'CAIXA_CRED' ? 'Caixa Cred' : '-'
+              }}
+            </td>
+
+          </ng-container>
+
+
+
           <!-- MOVIMENTAÇÃO -->
           <ng-container matColumnDef="movimentacao">
 
@@ -404,6 +472,23 @@
             </td>
 
           </ng-container>
+
+          <!-- CORRIGIDO: Coluna da tabela (antes estava um mat-form-field aqui) -->
+          <ng-container matColumnDef="observacao">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Observação
+            </th>
+
+            <td mat-cell *matCellDef="let item">
+              {{ item.observacao || '-' }}
+            </td>
+
+          </ng-container>
+
+
+
+
 
           <!-- AÇÕES -->
           <ng-container matColumnDef="acoes">

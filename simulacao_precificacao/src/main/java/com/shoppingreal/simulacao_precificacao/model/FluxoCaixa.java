@@ -16,6 +16,7 @@ import jakarta.persistence.Table;
 import com.shoppingreal.simulacao_precificacao.enums.TipoRecebimento;
 import com.shoppingreal.simulacao_precificacao.enums.Loja;
 import com.shoppingreal.simulacao_precificacao.enums.Movimentacao;
+import com.shoppingreal.simulacao_precificacao.enums.Caixa;
 
 @Entity
 @Table(name = "fluxo_caixa")
@@ -34,6 +35,10 @@ public class FluxoCaixa {
 	
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 20)
+	private Caixa caixa;
+	
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 20)
 	private Movimentacao movimentacao;
 
 	@Enumerated(EnumType.STRING)
@@ -42,18 +47,40 @@ public class FluxoCaixa {
 
 	@Column(nullable = false, precision = 12, scale = 2)
 	private BigDecimal valor;
+	
+	@Column(length = 255)
+	private String observacao;
 
 	public FluxoCaixa() {
 	}
 
 	public FluxoCaixa(Long id, LocalDate data, Loja loja,
-			Movimentacao movimentacao, TipoRecebimento tipo, BigDecimal valor) {
+			Caixa caixa, Movimentacao movimentacao, TipoRecebimento tipo,
+			BigDecimal valor, String observacao) {
 		this.id = id;
 		this.data = data;
 		this.loja = loja;
+		this.caixa = caixa;
 		this.movimentacao = movimentacao;
 		this.tipo = tipo;
 		this.valor = valor;
+		this.observacao = observacao;
+	}
+
+	public Caixa getCaixa() {
+		return caixa;
+	}
+
+	public void setCaixa(Caixa caixa) {
+		this.caixa = caixa;
+	}
+
+	public String getObservacao() {
+		return observacao;
+	}
+
+	public void setObservacao(String observacao) {
+		this.observacao = observacao;
 	}
 
 	public Long getId() {

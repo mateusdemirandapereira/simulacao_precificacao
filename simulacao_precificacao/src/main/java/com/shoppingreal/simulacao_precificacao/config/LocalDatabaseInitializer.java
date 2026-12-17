@@ -1,6 +1,8 @@
 package com.shoppingreal.simulacao_precificacao.config;
 
 import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -55,11 +57,24 @@ public class LocalDatabaseInitializer {
 						valor DOUBLE NOT NULL
 					)
 					""";
+			
+			
 
 			try (Connection conexao = dataSource.getConnection();
 				 Statement statement = conexao.createStatement()) {
 
-				statement.execute(sqlFluxoCaixa);
+				statement.execute(sqlFluxoCaixa);				
+				
+
+				// <-- ALTERADO AQUI:
+				if (!colunaExiste(conexao, "fluxo_caixa", "caixa")) {
+					statement.execute("ALTER TABLE fluxo_caixa ADD COLUMN caixa VARCHAR(50) NOT NULL DEFAULT 'CAIXA_01' AFTER loja");
+				}
+
+				if (!colunaExiste(conexao, "fluxo_caixa", "observacao")) {
+					statement.execute("ALTER TABLE fluxo_caixa ADD COLUMN observacao VARCHAR(255) AFTER valor");
+				}
+
 				System.out.println("Tabela fluxo_caixa inicializada com sucesso!");
 
 				statement.execute(sql);
@@ -70,4 +85,13 @@ public class LocalDatabaseInitializer {
 			}
 		};
 	}
+	
+	// <-- ADICIONADO NO FINAL DA CLASSE:
+	private boolean colunaExiste(Connection conexao, String tabela, String coluna) throws SQLException {
+		DatabaseMetaData metaData = conexao.getMetaData();
+		try (ResultSet rs = metaData.getColumns(conexao.getCatalog(), null, tabela, coluna)) {
+			return rs.next();
+		}
+	}
+
 }
