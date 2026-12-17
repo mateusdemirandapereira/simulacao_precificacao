@@ -33,6 +33,15 @@ export interface ResumoGeral {
   saldoGeral: number;
 }
 
+
+export interface ResumoLoja {
+
+  loja: LojaFluxoCaixa;
+  totalEntradas: number;
+  totalRetiradas: number;
+  saldo: number;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -59,6 +68,33 @@ export class FluxoCaixa {
 
     return this.http.get<ResumoGeral>(`${this.API_URL}/resumo-geral`);
   }
+
+  atualizar(id: number, lancamento: LancamentoFluxoCaixaRequest): Observable<LancamentoFluxoCaixa> {
+    return this.http.put<LancamentoFluxoCaixa>(
+      `${this.API_URL}/${id}`,
+      lancamento
+    );
+  }
+
+  deletar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.API_URL}/${id}`);
+  }
+
+  obterResumoPorLojas(): Observable<ResumoLoja[]> {
+
+    return this.http.get<ResumoLoja[]>(`${this.API_URL}/resumo-lojas`);
+  }
+
+
+  obterResumoPorLojasDiario(): Observable<ResumoLoja[]> {
+
+    return this.http.get<ResumoLoja[]>(`${this.API_URL}/resumo-lojas-diario`);
+  }
+
+
+
+
+
 
 
 }

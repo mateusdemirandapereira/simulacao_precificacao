@@ -8,7 +8,7 @@
     </div>
   </div>
 
-  <!-- RESUMO FINANCEIRO GERAL -->
+    <!-- RESUMO FINANCEIRO GERAL -->
   <div class="secao-resumo">
 
     <div class="titulo-secao">
@@ -21,21 +21,21 @@
       <mat-card class="card-resumo">
         <mat-card-content>
           <span class="titulo-card">Total de Entradas</span>
-          <h2>{{ totalEntradasGeral | currency:'BRL' }}</h2>
+          <h2>{{ totalEntradasGeral | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</h2>
         </mat-card-content>
       </mat-card>
 
       <mat-card class="card-resumo">
         <mat-card-content>
           <span class="titulo-card">Total de Retiradas</span>
-          <h2>{{ totalRetiradasGeral | currency:'BRL' }}</h2>
+          <h2>{{ totalRetiradasGeral | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</h2>
         </mat-card-content>
       </mat-card>
 
       <mat-card class="card-resumo card-total">
         <mat-card-content>
           <span class="titulo-card">Saldo Geral</span>
-          <h2>{{ saldoGeral | currency:'BRL' }}</h2>
+          <h2>{{ saldoGeral | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</h2>
         </mat-card-content>
       </mat-card>
 
@@ -43,12 +43,13 @@
 
   </div>
 
-  <!-- RESUMO POR LOJA -->
+
+   <!-- RESUMO MENSAL POR LOJA -->
   <div class="secao-resumo">
 
     <div class="titulo-secao">
-      <h2>Resumo por Loja</h2>
-      <span>Movimentações financeiras individuais</span>
+      <h2>Resumo Mensal por Loja</h2>
+      <span>Movimentações financeiras individuais do mês atual</span>
     </div>
 
     <div class="cards-resumo">
@@ -62,17 +63,17 @@
 
           <div class="item-resumo">
             <span>Entradas</span>
-            <strong>{{ totalEntradasShoppingReal | currency:'BRL' }}</strong>
+            <strong>{{ totalEntradasShoppingReal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
           </div>
 
           <div class="item-resumo">
             <span>Retiradas</span>
-            <strong>{{ totalRetiradasShoppingReal | currency:'BRL' }}</strong>
+            <strong>{{ totalRetiradasShoppingReal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
           </div>
 
           <div class="item-resumo item-saldo">
             <span>Saldo</span>
-            <strong>{{ saldoShoppingReal | currency:'BRL' }}</strong>
+            <strong>{{ saldoShoppingReal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
           </div>
 
         </mat-card-content>
@@ -88,17 +89,17 @@
 
           <div class="item-resumo">
             <span>Entradas</span>
-            <strong>{{ totalEntradasRealMaxx | currency:'BRL' }}</strong>
+            <strong>{{ totalEntradasRealMaxx | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
           </div>
 
           <div class="item-resumo">
             <span>Retiradas</span>
-            <strong>{{ totalRetiradasRealMaxx | currency:'BRL' }}</strong>
+            <strong>{{ totalRetiradasRealMaxx | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
           </div>
 
           <div class="item-resumo item-saldo">
             <span>Saldo</span>
-            <strong>{{ saldoRealMaxx | currency:'BRL' }}</strong>
+            <strong>{{ saldoRealMaxx | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
           </div>
 
         </mat-card-content>
@@ -108,6 +109,77 @@
     </div>
 
   </div>
+
+
+    <!-- RESUMO DIÁRIO POR LOJA (HOJE) -->
+  <div class="secao-resumo">
+
+    <div class="titulo-secao">
+      <h2>Resumo Diário por Loja</h2>
+      <span>Movimentações financeiras de hoje</span>
+    </div>
+
+    <div class="cards-resumo">
+
+      <!-- SHOPPING REAL (DIA) -->
+      <mat-card class="card-resumo card-loja">
+
+        <mat-card-content>
+
+          <span class="titulo-card">Shopping Real</span>
+
+          <div class="item-resumo">
+            <span>Entradas</span>
+            <strong>{{ totalEntradasShoppingRealDia | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+          </div>
+
+          <div class="item-resumo">
+            <span>Retiradas</span>
+            <strong>{{ totalRetiradasShoppingRealDia | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+          </div>
+
+          <div class="item-resumo item-saldo">
+            <span>Saldo</span>
+            <strong>{{ saldoShoppingRealDia | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+          </div>
+
+        </mat-card-content>
+
+      </mat-card>
+
+      <!-- REAL MAXX (DIA) -->
+      <mat-card class="card-resumo card-loja">
+
+        <mat-card-content>
+
+          <span class="titulo-card">Real Maxx</span>
+
+          <div class="item-resumo">
+            <span>Entradas</span>
+            <strong>{{ totalEntradasRealMaxxDia | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+          </div>
+
+          <div class="item-resumo">
+            <span>Retiradas</span>
+            <strong>{{ totalRetiradasRealMaxxDia | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+          </div>
+
+          <div class="item-resumo item-saldo">
+            <span>Saldo</span>
+            <strong>{{ saldoRealMaxxDia | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+          </div>
+
+        </mat-card-content>
+
+      </mat-card>
+
+    </div>
+
+  </div>
+
+
+
+
 
   <!-- FORMULÁRIO -->
   <mat-card class="card-formulario">
@@ -235,9 +307,7 @@
 
   </mat-card>
 
-  
-
-   <!-- HISTÓRICO DE LANÇAMENTOS -->
+    <!-- HISTÓRICO DE LANÇAMENTOS -->
   <mat-card class="card-listagem">
 
     <mat-card-header>
@@ -327,7 +397,7 @@
               <span [class.valor-negativo]="item.valor < 0"
                     [class.valor-positivo]="item.valor > 0">
 
-                {{ item.valor | currency:'BRL' }}
+                {{ item.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
 
               </span>
 
@@ -388,7 +458,7 @@
 
     </mat-card-content>
 
-  </mat-card>
+  </mat-card>  
 
 
 </div>

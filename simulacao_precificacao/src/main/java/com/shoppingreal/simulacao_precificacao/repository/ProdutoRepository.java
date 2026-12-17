@@ -44,7 +44,7 @@ public class ProdutoRepository {
 
 		} catch (SQLException e) {
 
-			throw new RuntimeException("Erro ao consultar precificacoes no SQLite.", e);
+			throw new RuntimeException("Erro ao consultar precificacoes no banco local.", e);
 		}
 
 		String sql = "select\n" + "	prd.no as codigo,\n" + "    left(prd.name, length(prd.name) - 2) as descricao,\n"
@@ -86,7 +86,7 @@ public class ProdutoRepository {
 
 		} catch (SQLException e) {
 
-			throw new RuntimeException("Erro ao consultar precificacoes no SQLite.", e);
+			throw new RuntimeException("Erro ao consultar precificacoes no banco local", e);
 
 		}
 

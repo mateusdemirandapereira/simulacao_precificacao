@@ -13,7 +13,8 @@ import {
   LojaFluxoCaixa,
   MovimentacaoFluxoCaixa,
   TipoRecebimento,
-  ResumoGeral 
+  ResumoGeral,
+  ResumoLoja 
 } from '../../services/fluxo-caixa/fluxo-caixa';
 
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
@@ -86,6 +87,22 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
   totalRetiradasGeral = 0;
   saldoGeral = 0;
 
+  totalEntradasShoppingReal = 0;
+  totalRetiradasShoppingReal = 0;
+  saldoShoppingReal = 0;
+
+  totalEntradasRealMaxx = 0;
+  totalRetiradasRealMaxx = 0;
+  saldoRealMaxx = 0;
+
+  totalEntradasShoppingRealDia = 0;
+  totalRetiradasShoppingRealDia = 0;
+  saldoShoppingRealDia = 0;
+
+  totalEntradasRealMaxxDia = 0;
+  totalRetiradasRealMaxxDia = 0;
+  saldoRealMaxxDia = 0;
+
   // ==========================================
   // FORMULÁRIO
   // ==========================================
@@ -114,6 +131,8 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
     this.limparFormulario();
     this.carregarLancamentos();
     this.carregarResumoGeral();
+    this.carregarResumoPorLojas();
+    this.carregarResumoPorLojasDiario();
   }
 
   ngAfterViewInit(): void {
@@ -152,6 +171,71 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
         }
     });
 
+  }
+
+  carregarResumoPorLojasDiario(): void {
+    this.fluxoCaixaService.obterResumoPorLojasDiario().subscribe({
+      next: (resumos: ResumoLoja[]) => {
+        this.totalEntradasShoppingRealDia = 0;
+        this.totalRetiradasShoppingRealDia = 0;
+        this.saldoShoppingRealDia = 0;
+
+        this.totalEntradasRealMaxxDia = 0;
+        this.totalRetiradasRealMaxxDia = 0;
+        this.saldoRealMaxxDia = 0;
+
+        for (const item of resumos) {
+          if (item.loja === 'SHOPPING_REAL') {
+            this.totalEntradasShoppingRealDia = item.totalEntradas;
+            this.totalRetiradasShoppingRealDia = item.totalRetiradas;
+            this.saldoShoppingRealDia = item.saldo;
+          } else if (item.loja === 'REAL_MAXX') {
+            this.totalEntradasRealMaxxDia = item.totalEntradas;
+            this.totalRetiradasRealMaxxDia = item.totalRetiradas;
+            this.saldoRealMaxxDia = item.saldo;
+          }
+        }
+      },
+      error: (erro) => {
+        console.error('Erro ao carregar resumo diário por lojas:', erro);
+      }
+    });
+  }
+
+
+  carregarResumoPorLojas(): void {
+
+    this.fluxoCaixaService.obterResumoPorLojas().subscribe({
+      next: (resumos: ResumoLoja[]) => {
+          this.totalEntradasShoppingReal = 0;
+          this.totalRetiradasShoppingReal = 0;
+          this.saldoShoppingReal = 0;
+
+          this.totalEntradasRealMaxx = 0;
+          this.totalRetiradasRealMaxx = 0;
+          this.saldoRealMaxx = 0;
+
+          for (const item of resumos) {
+
+              if (item.loja == "SHOPPING_REAL") {
+
+                  this.totalEntradasShoppingReal = item.totalEntradas;
+                  this.totalRetiradasShoppingReal = item.totalRetiradas;
+                  this.saldoShoppingReal = item.saldo;
+              } else if (item.loja == "REAL_MAXX") {
+                  this.totalEntradasRealMaxx = item.totalEntradas;
+                  this.totalRetiradasRealMaxx = item.totalRetiradas;
+                  this.saldoRealMaxx = item.saldo;
+
+              }
+          }
+
+      },
+      error: (erro) => {
+
+        console.log("Erro ao carregar resumo por lojas: ", erro);
+      }
+    })
   }
 
   // ==========================================
@@ -213,6 +297,8 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
 
           this.carregarLancamentos();
           this.carregarResumoGeral();
+          this.carregarResumoPorLojas();
+          this.carregarResumoPorLojasDiario();
 
           alert('Lançamento registrado com sucesso!');
 
@@ -232,6 +318,31 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
 
       return;
     }
+
+        // ==========================================
+    // EDIÇÃO
+    // ==========================================
+
+    this.fluxoCaixaService.atualizar(this.idEdicao, dados).subscribe({
+
+      next: () => {
+        this.carregarLancamentos();
+        this.carregarResumoGeral();
+        this.carregarResumoPorLojas();
+        this.carregarResumoPorLojasDiario();
+
+        alert('Lançamento atualizado com sucesso!');
+
+        this.limparFormulario();
+      },
+
+      error: (erro) => {
+        console.error('Erro ao atualizar lançamento:', erro);
+        alert('Não foi possível atualizar o lançamento.');
+      }
+
+    });
+
 
   
   }
@@ -263,7 +374,7 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
   // EXCLUIR
   // ==========================================
 
-  excluir(id: number): void {
+    excluir(id: number): void {
 
     const confirmar = confirm(
       'Deseja realmente excluir este lançamento?'
@@ -273,9 +384,30 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
       return;
     }
 
-    alert('A exclusão será integrada ao backend na próxima etapa.');
+    this.fluxoCaixaService.deletar(id).subscribe({
+
+      next: () => {
+        this.carregarLancamentos();
+        this.carregarResumoGeral();
+        this.carregarResumoPorLojas();
+        this.carregarResumoPorLojasDiario();
+
+        if (this.idEdicao === id) {
+          this.limparFormulario();
+        }
+
+        alert('Lançamento excluído com sucesso!');
+      },
+
+      error: (erro) => {
+        console.error('Erro ao excluir lançamento:', erro);
+        alert('Não foi possível excluir o lançamento.');
+      }
+
+    });
 
   }
+
 
   // ==========================================
   // LIMPAR FORMULÁRIO
@@ -296,37 +428,8 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
   }
 
 
-  // ==========================================
-  // RESUMO SHOPPING REAL
-  // ==========================================
 
-  get totalEntradasShoppingReal(): number {
-    return this.calcularEntradas('SHOPPING_REAL');
-  }
 
-  get totalRetiradasShoppingReal(): number {
-    return this.calcularRetiradas('SHOPPING_REAL');
-  }
-
-  get saldoShoppingReal(): number {
-    return this.totalEntradasShoppingReal - this.totalRetiradasShoppingReal;
-  }
-
-  // ==========================================
-  // RESUMO REAL MAXX
-  // ==========================================
-
-  get totalEntradasRealMaxx(): number {
-    return this.calcularEntradas('REAL_MAXX');
-  }
-
-  get totalRetiradasRealMaxx(): number {
-    return this.calcularRetiradas('REAL_MAXX');
-  }
-
-  get saldoRealMaxx(): number {
-    return this.totalEntradasRealMaxx - this.totalRetiradasRealMaxx;
-  }
 
   // ==========================================
   // SOMATÓRIO DIÁRIO
@@ -369,44 +472,7 @@ export class FluxoCaixa implements OnInit, AfterViewInit {
 
   }
 
-  // ==========================================
-  // CÁLCULO DE ENTRADAS
-  // ==========================================
 
-  private calcularEntradas(loja?: LojaFluxoCaixa): number {
 
-    return this.lancamentos.data
-
-      .filter(item =>
-        item.movimentacao === 'ENTRADA' &&
-        (!loja || item.loja === loja)
-      )
-
-      .reduce(
-        (total, item) => total + Math.abs(item.valor),
-        0
-      );
-
-  }
-
-  // ==========================================
-  // CÁLCULO DE RETIRADAS
-  // ==========================================
-
-  private calcularRetiradas(loja?: LojaFluxoCaixa): number {
-
-    return this.lancamentos.data
-
-      .filter(item =>
-        item.movimentacao === 'RETIRADA' &&
-        (!loja || item.loja === loja)
-      )
-
-      .reduce(
-        (total, item) => total + Math.abs(item.valor),
-        0
-      );
-
-  }
 
 }

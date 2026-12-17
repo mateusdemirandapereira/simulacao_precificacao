@@ -1,4 +1,16 @@
 services:
+  mysql_local:
+    image: mysql:8.0
+    container_name: simulacao_precificacao_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_LOCAL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_LOCAL_DATABASE}
+      MYSQL_USER: ${DB_LOCAL_USERNAME}
+      MYSQL_PASSWORD: ${DB_LOCAL_PASSWORD}
+    volumes:
+      - mysql_local_data:/var/lib/mysql
+    restart: unless-stopped
+
   backend:
     build:
       context: ./simulacao_precificacao
@@ -9,10 +21,12 @@ services:
       DB_URL: ${DB_URL}
       DB_USERNAME: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD}
-      
-    volumes:
-      - ./simulacao_precificacao/data:/app/data
+      DB_LOCAL_URL: ${DB_LOCAL_URL}
+      DB_LOCAL_USERNAME: ${DB_LOCAL_USERNAME}
+      DB_LOCAL_PASSWORD: ${DB_LOCAL_PASSWORD}
 
+    depends_on:
+      - mysql_local
 
     restart: unless-stopped
 
@@ -28,4 +42,5 @@ services:
     depends_on:
       - backend
 
-    restart: unless-stopped
+volumes:
+  mysql_local_data:

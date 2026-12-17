@@ -12,81 +12,151 @@ import com.shoppingreal.simulacao_precificacao.enums.Movimentacao;
 import com.shoppingreal.simulacao_precificacao.enums.TipoRecebimento;
 import com.shoppingreal.simulacao_precificacao.model.FluxoCaixa;
 import com.shoppingreal.simulacao_precificacao.model.ResumoGeralDTO;
+import com.shoppingreal.simulacao_precificacao.model.ResumoLojaDTO;
 
 @Repository
 public class FluxoCaixaRepository {
 
-    private final JdbcTemplate jdbcTemplate;
+	private final JdbcTemplate jdbcTemplate;
 
-    public FluxoCaixaRepository(@Qualifier("sqliteDataSource") DataSource dataSource) {
-        this.jdbcTemplate = new JdbcTemplate(dataSource);
-    }
+	public FluxoCaixaRepository(@Qualifier("localDataSource") DataSource dataSource) {
+		this.jdbcTemplate = new JdbcTemplate(dataSource);
+	}
 
-    public FluxoCaixa save(FluxoCaixa fluxoCaixa) {
-        String sql = "INSERT INTO fluxo_caixa (data, loja, movimentacao, tipo, valor) VALUES (?, ?, ?, ?, ?)";
-        
-        
-        jdbcTemplate.update(sql,
-            fluxoCaixa.getData().toString(),
-            fluxoCaixa.getLoja(),
-            fluxoCaixa.getMovimentacao(),
-            fluxoCaixa.getTipo().name(),
-            fluxoCaixa.getValor()
-        );
-              
-        
-        return fluxoCaixa;
-    }
+	public FluxoCaixa save(FluxoCaixa fluxoCaixa) {
+		String sql = "INSERT INTO fluxo_caixa (data, loja, movimentacao, tipo, valor) VALUES (?, ?, ?, ?, ?)";
 
-    public List<FluxoCaixa> findAll() {
-        String sql = """
-        		SELECT id, data,loja, movimentacao, tipo, valor 
-        		FROM fluxo_caixa order by data desc,loja, id desc
-        		 """;
-        return jdbcTemplate.query(sql, (rs, rowNum) -> {
-            FluxoCaixa fc = new FluxoCaixa();
-            fc.setId(rs.getLong("id"));
-            fc.setData(java.time.LocalDate.parse(rs.getString("data")));
-            fc.setLoja(Loja.valueOf(rs.getString("loja")));
-            fc.setMovimentacao(Movimentacao.valueOf(rs.getString("movimentacao")));
-            fc.setTipo(TipoRecebimento.valueOf(rs.getString("tipo")));
-            fc.setValor(rs.getBigDecimal("valor"));
-            return fc;
-        });
-    }
-    
-    
-    public ResumoGeralDTO buscarResumoGeral() {
-    	
-    	String sql = """
-    		    select 
-    		        coalesce(sum(
-    		            case
-    		                when movimentacao = 'ENTRADA' then abs(valor)
-    		                else 0
-    		            end
-    		        ), 0) as total_entradas,
-    		        coalesce(sum(
-    		            case
-    		                when movimentacao = 'RETIRADA' then abs(valor)
-    		                else 0
-    		            end
-    		        ), 0) as total_retiradas
-    		    from fluxo_caixa
-    		    """;
+		jdbcTemplate.update(sql, fluxoCaixa.getData().toString(), fluxoCaixa.getLoja().name(),
+				fluxoCaixa.getMovimentacao().name(), fluxoCaixa.getTipo().name(), fluxoCaixa.getValor());
 
-    	
-    	
-    	return jdbcTemplate.queryForObject(sql, (rs, rowNum) -> {
-    			BigDecimal entradas = BigDecimal.valueOf(rs.getDouble("total_entradas"));
-    			BigDecimal retiradas = BigDecimal.valueOf(rs.getDouble("total_retiradas"));
-    			BigDecimal saldo = entradas.subtract(retiradas);
-    			
-    			return new ResumoGeralDTO(entradas, retiradas, saldo);
-    		
-    	});
-    }
-    
-    
-    
+		return fluxoCaixa;
+	}
+
+	public List<FluxoCaixa> findAll() {
+		String sql = """
+				SELECT id, data, loja, movimentacao, tipo, valor
+				FROM fluxo_caixa
+				ORDER BY data DESC, loja, id DESC
+				""";
+		return jdbcTemplate.query(sql, (rs, rowNum) -> {
+			FluxoCaixa fc = new FluxoCaixa();
+			fc.setId(rs.getLong("id"));
+			fc.setData(rs.getDate("data").toLocalDate());
+			fc.setLoja(Loja.valueOf(rs.getString("loja")));
+			fc.setMovimentacao(Movimentacao.valueOf(rs.getString("movimentacao")));
+			fc.setTipo(TipoRecebimento.valueOf(rs.getString("tipo")));
+			fc.setValor(rs.getBigDecimal("valor"));
+			return fc;
+		});
+	}
+
+	public ResumoGeralDTO buscarResumoGeral() {
+		String sql = """
+				SELECT
+				    COALESCE(SUM(
+				        CASE
+				            WHEN movimentacao = 'ENTRADA' THEN ABS(valor)
+				            ELSE 0
+				        END
+				    ), 0) AS total_entradas,
+				    COALESCE(SUM(
+				        CASE
+				            WHEN movimentacao = 'RETIRADA' THEN ABS(valor)
+				            ELSE 0
+				        END
+				    ), 0) AS total_retiradas
+				FROM fluxo_caixa
+				""";
+
+		return jdbcTemplate.queryForObject(sql, (rs, rowNum) -> {
+			BigDecimal entradas = BigDecimal.valueOf(rs.getDouble("total_entradas"));
+			BigDecimal retiradas = BigDecimal.valueOf(rs.getDouble("total_retiradas"));
+			BigDecimal saldo = entradas.subtract(retiradas);
+
+			return new ResumoGeralDTO(entradas, retiradas, saldo);
+		});
+	}
+
+	public void deleteById(Long id) {
+		String sql = "DELETE FROM fluxo_caixa WHERE id = ?";
+		jdbcTemplate.update(sql, id);
+	}
+
+	public FluxoCaixa update(FluxoCaixa fluxoCaixa) {
+		String sql = """
+				UPDATE fluxo_caixa
+				SET data = ?, loja = ?, movimentacao = ?, tipo = ?, valor = ?
+				WHERE id = ?
+				""";
+
+		jdbcTemplate.update(sql, fluxoCaixa.getData().toString(), fluxoCaixa.getLoja().name(),
+				fluxoCaixa.getMovimentacao().name(), fluxoCaixa.getTipo().name(), fluxoCaixa.getValor(),
+				fluxoCaixa.getId());
+
+		return fluxoCaixa;
+	}
+
+	public List<ResumoLojaDTO> buscarResumoPorLojasMesAtual() {
+		String sql = """
+				SELECT 
+				    loja,
+				    COALESCE(SUM(
+				        CASE
+				            WHEN movimentacao = 'ENTRADA' THEN ABS(valor)
+				            ELSE 0
+				        END
+				    ), 0) AS total_entradas,
+				    COALESCE(SUM(
+				        CASE
+				            WHEN movimentacao = 'RETIRADA' THEN ABS(valor)
+				            ELSE 0
+				        END
+				    ), 0) AS total_retiradas
+				FROM fluxo_caixa
+				WHERE DATE_FORMAT(data, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')
+				GROUP BY loja
+				ORDER BY loja
+				""";
+
+		return jdbcTemplate.query(sql, (rs, rowNum) -> {
+			Loja loja = Loja.valueOf(rs.getString("loja"));
+			BigDecimal entradas = BigDecimal.valueOf(rs.getDouble("total_entradas"));
+			BigDecimal retiradas = BigDecimal.valueOf(rs.getDouble("total_retiradas"));
+			BigDecimal saldo = entradas.subtract(retiradas);
+
+			return new ResumoLojaDTO(loja, entradas, retiradas, saldo);
+		});
+	}
+
+	public List<ResumoLojaDTO> buscarResumoPorLojasDiaAtual() {
+		String sql = """
+				SELECT
+					loja,
+					COALESCE(SUM(
+						CASE
+							WHEN movimentacao = 'ENTRADA' THEN ABS(valor)
+							ELSE 0
+						END
+					), 0) AS total_entradas,
+					COALESCE(SUM(
+						CASE
+							WHEN movimentacao = 'RETIRADA' THEN ABS(valor)
+							ELSE 0
+						END
+					), 0) AS total_retiradas
+				FROM fluxo_caixa
+				WHERE data = CURDATE()
+				GROUP BY loja
+				ORDER BY loja
+				""";
+
+		return jdbcTemplate.query(sql, (rs, rowNum) -> {
+			Loja loja = Loja.valueOf(rs.getString("loja"));
+			BigDecimal entradas = BigDecimal.valueOf(rs.getDouble("total_entradas"));
+			BigDecimal retiradas = BigDecimal.valueOf(rs.getDouble("total_retiradas"));
+			BigDecimal saldo = entradas.subtract(retiradas);
+
+			return new ResumoLojaDTO(loja, entradas, retiradas, saldo);
+		});
+	}
 }
